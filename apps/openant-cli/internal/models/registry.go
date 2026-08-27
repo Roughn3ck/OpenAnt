@@ -62,6 +62,9 @@ var tierModel = map[string]map[string]string{
 	"anthropic": {"strong": "claude-opus-4-8", "light": "claude-sonnet-4-6"},
 	"openai":    {"strong": "gpt-4o", "light": "gpt-4o-mini"},
 	"google":    {"strong": "gemini-1.5-pro", "light": "gemini-2.0-flash"},
+	// Local models: free, so tier maps to capability, not cost. Qwen2.5-Coder
+	// is a solid local tool-calling coder; the 7B runs on modest hardware.
+	"ollama": {"strong": "qwen2.5-coder:32b", "light": "qwen2.5-coder:7b"},
 }
 
 // FindConfig locates config/models.json by walking up from the executable path

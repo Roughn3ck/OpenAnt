@@ -64,7 +64,7 @@ var tierModel = map[string]map[string]string{
 	"google":    {"strong": "gemini-1.5-pro", "light": "gemini-2.0-flash"},
 	// Local models: free, so tier maps to capability, not cost. Qwen2.5-Coder
 	// is a solid local tool-calling coder; the 7B runs on modest hardware.
-	"ollama": {"strong": "qwen2.5-coder:32b", "light": "qwen2.5-coder:7b"},
+	"ollama": {"strong": "qwen3.8:27b", "light": "qwen3.8:27b"},
 }
 
 // FindConfig locates config/models.json by walking up from the executable path

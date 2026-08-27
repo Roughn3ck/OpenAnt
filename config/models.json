@@ -467,37 +467,36 @@
    "retrieved": "2026-08-01"
   },
   {
-   "id": "qwen2.5-coder:32b",
+   "id": "qwen3.8:27b",
    "provider": "ollama",
    "status": "current",
    "price": {
     "input": 0.0,
     "output": 0.0
    },
-   "source": "local Ollama tag; inference is local and free \u2014 $0 by definition, not an unverified vendor price",
-   "retrieved": "2026-08-25"
+   "source": "verified on ollama.com/library/qwen3.8 (18GB, 256K ctx); local inference is free \u2014 $0 by definition, not an unverified vendor price",
+   "retrieved": "2026-08-27"
   },
   {
-   "id": "qwen2.5-coder:14b",
+   "id": "qwen3.5:9b",
    "provider": "ollama",
    "status": "current",
    "price": {
     "input": 0.0,
     "output": 0.0
    },
-   "source": "local Ollama tag; inference is local and free \u2014 $0 by definition, not an unverified vendor price",
-   "retrieved": "2026-08-25"
+   "source": "modest-hardware alternative; verified on ollama.com/library/qwen3.5 (6.6GB); local inference is free \u2014 $0 by definition",
+   "retrieved": "2026-08-27"
   },
   {
-   "id": "qwen2.5-coder:7b",
+   "id": "mistral-small3.2:latest",
    "provider": "ollama",
    "status": "current",
    "price": {
     "input": 0.0,
     "output": 0.0
    },
-   "source": "local Ollama tag; inference is local and free \u2014 $0 by definition, not an unverified vendor price",
-   "retrieved": "2026-08-25"
-  }
- ]
+   "source": "verified live end-to-end: planted-vuln scan, both CWE-89 findings detected (2026-08-25); local inference is free \u2014 $0 by definition",
+   "retrieved": "2026-08-27"
+  }]
 }

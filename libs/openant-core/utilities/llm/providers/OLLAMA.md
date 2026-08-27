@@ -15,8 +15,8 @@ key, no per-token cost — source code never leaves the machine.
    good starting point for a SAST pipeline:
 
    ```bash
-   ollama pull qwen2.5-coder:32b   # strong tier (needs ~20GB+ VRAM/RAM)
-   ollama pull qwen2.5-coder:7b    # light tier (runs on modest hardware)
+   ollama pull qwen3.8:27b          # default tier (18GB, 256K ctx — needs ~20GB+ VRAM/RAM)
+   ollama pull qwen3.5:9b           # modest-hardware alternative (6.6GB)
    ```
 
 3. Configure OpenAnt:
@@ -40,13 +40,13 @@ Or skip the wizard with a hand-authored config:
   },
   "llm_configs": {
     "local": {
-      "app_context": {"provider": "ollama", "model": "qwen2.5-coder:7b"},
-      "llm_reach": {"provider": "ollama", "model": "qwen2.5-coder:32b"},
-      "enhance": {"provider": "ollama", "model": "qwen2.5-coder:7b"},
-      "analyze": {"provider": "ollama", "model": "qwen2.5-coder:32b"},
-      "verify": {"provider": "ollama", "model": "qwen2.5-coder:32b"},
-      "dynamic_test": {"provider": "ollama", "model": "qwen2.5-coder:7b"},
-      "report": {"provider": "ollama", "model": "qwen2.5-coder:7b"}
+      "app_context": {"provider": "ollama", "model": "qwen3.5:9b"},
+      "llm_reach": {"provider": "ollama", "model": "qwen3.8:27b"},
+      "enhance": {"provider": "ollama", "model": "qwen3.5:9b"},
+      "analyze": {"provider": "ollama", "model": "qwen3.8:27b"},
+      "verify": {"provider": "ollama", "model": "qwen3.8:27b"},
+      "dynamic_test": {"provider": "ollama", "model": "qwen3.5:9b"},
+      "report": {"provider": "ollama", "model": "qwen3.5:9b"}
     }
   }
 }
@@ -59,7 +59,7 @@ model that handles tool calls reliably (the Qwen2.5-Coder family works well;
 very small models often don't). If a model can't do tool calls, those phases
 fail loud rather than silently producing empty results.
 
-Model IDs are exactly what `ollama list` shows (`qwen2.5-coder:7b`,
+Model IDs are exactly what `ollama list` shows (`qwen3.8:27b`,
 `llama3.3:70b`, ...). An unpulled model is caught by the wizard probe /
 init-time validation with an `ollama pull <model>` hint.
 

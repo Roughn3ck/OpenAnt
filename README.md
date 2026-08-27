@@ -18,7 +18,7 @@ We're pretty proud of this product and are in the vulnerability disclosure proce
 This fork adds a first-class **Ollama adapter**, so LLM-assisted SAST runs entirely on local models — no cloud, no API keys, no source code leaving the machine.
 
 - Provider adapter over Ollama's OpenAI-compatible endpoint (`http://localhost:11434/v1`); API key optional
-- Setup wizard integration: Ollama is a first-class provider choice with connectivity probing and tier-based model defaults (`qwen2.5-coder` 32b/7b)
+- Setup wizard integration: Ollama is a first-class provider choice with connectivity probing and tier-based model defaults (Qwen3.8)
 - Model registry entries in `config/models.json`
 - Full test coverage matching upstream's adapter contract suite
 - Documentation: [`libs/openant-core/utilities/llm/providers/OLLAMA.md`](libs/openant-core/utilities/llm/providers/OLLAMA.md)

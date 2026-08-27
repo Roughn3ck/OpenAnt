@@ -305,7 +305,7 @@ func TestProbeOllama_BlankKeyUsesPlaceholderAndDefaultsToLocalhost(t *testing.T)
 	defer func() { ollamaAPIBase = orig }()
 	ollamaAPIBase = server.URL + "/v1"
 
-	if err := probeOllama("", "", "qwen2.5-coder:7b"); err != nil {
+	if err := probeOllama("", "", "qwen3.8:27b"); err != nil {
 		t.Fatalf("expected nil error for 200, got: %v", err)
 	}
 	if gotPath != "/v1/chat/completions" {
@@ -316,7 +316,7 @@ func TestProbeOllama_BlankKeyUsesPlaceholderAndDefaultsToLocalhost(t *testing.T)
 	}
 
 	// A non-blank key (key-checking remote gateway) is forwarded verbatim.
-	if err := probeOllama("gateway-secret", server.URL+"/v1", "qwen2.5-coder:7b"); err != nil {
+	if err := probeOllama("gateway-secret", server.URL+"/v1", "qwen3.8:27b"); err != nil {
 		t.Fatalf("expected nil error for 200, got: %v", err)
 	}
 	if gotAuth != "Bearer gateway-secret" {

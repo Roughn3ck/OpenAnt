@@ -511,7 +511,6 @@ func probeAllPhases(
 		fmt.Fprintf(os.Stderr, "  %s/%s ... ", ref.Provider, ref.Model)
 		if prov.APIKey == "" && prov.Type != "ollama" {
 			// Blank key means "read from the environment" (the wizard
-			// Blank key means "read from the environment" (the wizard
 			// offers this and WriteLLMConfig persists the env-read shape).
 			// The Go probe can't read the provider's env var, so skip it;
 			// Python's registry.validate() surfaces a missing/blank env

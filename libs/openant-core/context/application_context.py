@@ -312,7 +312,7 @@ def gather_context_sources(repo_path: Path) -> dict[str, str]:
             # old form read the whole file and *then* truncated to 10 000 chars, so
             # a README symlinked to /dev/zero or a multi-GB file was fully resident
             # before the cap ever applied.
-            content = read_repo_file(filepath, max_bytes=10_000)
+            content = read_repo_file(filepath, max_bytes=10_000, oversize="truncate")
             if content is None:
                 continue
             if len(content) >= 10_000:
